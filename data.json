@@ -666,6 +666,15 @@
       "amountVes": 21434.88,
       "receiptPath": "receipts/mwr3atr2ac5in7.png",
       "createdAt": "2026-11-22T00:19:37.965Z"
+    },
+    {
+      "id": "emwy2fqt0extw",
+      "date": "2026-11-23",
+      "description": "Artículo personal",
+      "amountUsd": 0,
+      "amountVes": 3510.9,
+      "receiptPath": "receipts/mwy2fpacufk1nd.jpeg",
+      "createdAt": "2026-11-26T21:29:48.661Z"
     }
   ],
   "incomes": [
@@ -747,5 +756,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-11-22T00:19:37.979Z"
+  "updatedAt": "2026-11-26T21:29:48.701Z"
 }
