@@ -675,6 +675,15 @@
       "amountVes": 3510.9,
       "receiptPath": "receipts/mwy2fpacufk1nd.jpeg",
       "createdAt": "2026-11-26T21:29:48.661Z"
+    },
+    {
+      "id": "emx179d1maw9r",
+      "date": "2026-11-27",
+      "description": "Artículos personales y estacionamiento",
+      "amountUsd": 0,
+      "amountVes": 20604.66,
+      "receiptPath": "receipts/mx179baqhwldbn.png",
+      "createdAt": "2026-11-29T02:08:07.499Z"
     }
   ],
   "incomes": [
@@ -756,5 +765,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-11-26T21:29:48.701Z"
+  "updatedAt": "2026-11-29T02:08:07.513Z"
 }
