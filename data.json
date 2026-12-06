@@ -761,6 +761,15 @@
       "amountVes": 22333.96,
       "receiptPath": "receipts/mxb9d6wr6kphxu.png",
       "createdAt": "2026-12-06T03:04:49.866Z"
+    },
+    {
+      "id": "emxb9pnt3twew",
+      "date": "2026-12-05",
+      "description": "Artículos personales (2facturas)",
+      "amountUsd": 0,
+      "amountVes": 27470.37,
+      "receiptPath": "receipts/mxb9pmc5ztoaww.png",
+      "createdAt": "2026-12-06T03:14:28.936Z"
     }
   ],
   "incomes": [
@@ -842,5 +851,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-06T03:12:47.138Z"
+  "updatedAt": "2026-12-06T03:14:28.957Z"
 }
