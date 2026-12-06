@@ -754,15 +754,6 @@
       "createdAt": "2026-12-06T02:55:57.759Z"
     },
     {
-      "id": "emxb94zhjbtor",
-      "date": "2026-12-05",
-      "description": "Artículos personas y medicina (2facturas)",
-      "amountUsd": 0,
-      "amountVes": 27460.37,
-      "receiptPath": "receipts/mxb94xx2ynpnvl.png",
-      "createdAt": "2026-12-06T02:58:24.295Z"
-    },
-    {
       "id": "emxb9d8ztq6dd",
       "date": "2026-12-01",
       "description": "Medicina y guantes",
@@ -851,5 +842,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-06T03:04:49.888Z"
+  "updatedAt": "2026-12-06T03:12:47.138Z"
 }
