@@ -743,6 +743,15 @@
       "amountVes": 20604.66,
       "receiptPath": "receipts/mx179baqhwldbn.png",
       "createdAt": "2026-11-29T02:08:07.499Z"
+    },
+    {
+      "id": "emxb91uf26lny",
+      "date": "2026-12-03",
+      "description": "Artículos personales y detergentes (2facturas)",
+      "amountUsd": 0,
+      "amountVes": 18281.99,
+      "receiptPath": "receipts/mxb91s8uqt5mox.png",
+      "createdAt": "2026-12-06T02:55:57.759Z"
     }
   ],
   "incomes": [
@@ -824,5 +833,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-01T02:12:35.325Z"
+  "updatedAt": "2026-12-06T02:55:57.777Z"
 }
