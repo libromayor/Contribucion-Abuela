@@ -770,6 +770,15 @@
       "amountVes": 27470.37,
       "receiptPath": "receipts/mxb9pmc5ztoaww.png",
       "createdAt": "2026-12-06T03:14:28.936Z"
+    },
+    {
+      "id": "emxks0hcf4mog",
+      "date": "2026-12-12",
+      "description": "Se cambió a Bs los 60$. Agrego comprobante y aquí mismo se agregarán las facturas en que se gasta esos 60$ cambiados a Bs",
+      "amountUsd": 60,
+      "amountVes": 0,
+      "receiptPath": "receipts/mxks0evahjludi.png",
+      "createdAt": "2026-12-12T18:56:42.448Z"
     }
   ],
   "incomes": [
@@ -851,5 +860,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-06T03:14:28.957Z"
+  "updatedAt": "2026-12-12T18:56:42.478Z"
 }
