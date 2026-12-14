@@ -381,11 +381,18 @@
   .expenses-list { display: flex; flex-direction: column; margin-top: 10px; }
   .expense-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     padding: 9px 4px;
     border-bottom: 1px solid var(--line);
   }
+  .expense-receipts { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+  .receipt-add {
+    font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer;
+    border: 1px dashed var(--accent); border-radius: 999px; padding: 4px 10px;
+  }
+  .receipt-add input { display: none; }
   .expense-row:last-of-type { border-bottom: none; }
   .expense-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .expense-desc { font-size: 14.5px; }
@@ -2004,17 +2011,6 @@
     main.appendChild(meta);
     row.appendChild(main);
 
-    if (exp.receiptPath) {
-      var link = document.createElement("a");
-      link.className = "receipt-link";
-      link.href = exp.receiptPath;
-      link.textContent = "Ver factura";
-      // Se abre dentro de la app (con botón Volver) en vez de salir a otra
-      // pantalla, para que en el teléfono siempre se pueda regresar.
-      link.addEventListener("click", function (ev) { ev.preventDefault(); openReceiptViewer(exp.receiptPath); });
-      row.appendChild(link);
-    }
-
     var amount = document.createElement("div");
     amount.className = "expense-amount";
     amount.textContent = expenseAmountText(exp);
@@ -2042,7 +2038,80 @@
       row.appendChild(removeBtn);
     }
 
+    // Segunda línea: todas las facturas del gasto y el botón para agregar más.
+    var files = expenseReceipts(exp);
+    if (files.length || !readOnly) {
+      var bar = document.createElement("div");
+      bar.className = "expense-receipts";
+      files.forEach(function (path, i) {
+        var link = document.createElement("a");
+        link.className = "receipt-link";
+        link.href = path;
+        link.textContent = files.length > 1 ? "Factura " + (i + 1) : "Ver factura";
+        // Se abre dentro de la app (con botón Volver) en vez de salir a otra
+        // pantalla, para que en el teléfono siempre se pueda regresar.
+        link.addEventListener("click", function (ev) { ev.preventDefault(); openReceiptViewer(path); });
+        bar.appendChild(link);
+      });
+      if (!readOnly) bar.appendChild(addReceiptControl(exp));
+      row.appendChild(bar);
+    }
+
     return row;
+  }
+
+  // La primera factura queda en receiptPath (datos anteriores); las
+  // siguientes se suman en moreReceipts.
+  function expenseReceipts(e) {
+    return (e.receiptPath ? [e.receiptPath] : []).concat(e.moreReceipts || []);
+  }
+
+  var uploadingId = null;
+  function addReceiptControl(exp) {
+    var label = document.createElement("label");
+    label.className = "receipt-add";
+    label.textContent = uploadingId === exp.id ? "Subiendo…" : "+ Factura";
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*,application/pdf";
+    input.multiple = true;
+    input.disabled = uploadingId !== null;
+    input.addEventListener("change", function () {
+      if (input.files && input.files.length) addReceipts(exp.id, Array.prototype.slice.call(input.files));
+    });
+    label.appendChild(input);
+    return label;
+  }
+
+  function addReceipts(expId, files) {
+    if (readOnly) { flashReadOnly(); return; }
+    var paths = [];
+    var failed = 0;
+    uploadingId = expId;
+    renderExpenses();
+    // Una por una: subir varias a la vez al mismo repositorio da conflictos.
+    files.reduce(function (chain, file) {
+      return chain.then(function () {
+        return fileToBase64(file).then(function (b64) {
+          var ext = (file.name && file.name.indexOf(".") >= 0) ? file.name.slice(file.name.lastIndexOf(".")) : ".jpg";
+          var path = "receipts/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + ext;
+          return ghPutBinaryFile(path, b64, "Agregar factura a un gasto").then(function () { paths.push(path); });
+        }).catch(function () { failed++; });
+      });
+    }, Promise.resolve()).then(function () {
+      uploadingId = null;
+      if (paths.length) {
+        commitChange(function () {
+          var e = (state.expenses || []).filter(function (x) { return x.id === expId; })[0];
+          if (!e) return;
+          var rest = paths.slice();
+          if (!e.receiptPath) e.receiptPath = rest.shift();
+          if (rest.length) e.moreReceipts = (e.moreReceipts || []).concat(rest);
+        });
+      }
+      renderExpenses();
+      if (failed) setSaveState("err", "No se pudo subir " + (failed === 1 ? "una factura" : failed + " facturas") + ". Inténtalo de nuevo.");
+    });
   }
 
   function flashReadOnly() {
