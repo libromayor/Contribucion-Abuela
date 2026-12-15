@@ -780,7 +780,8 @@
       "receiptPath": "receipts/mxks0evahjludi.png",
       "createdAt": "2026-12-12T18:56:42.448Z",
       "moreReceipts": [
-        "receipts/mxp7lc74bcci8u.png"
+        "receipts/mxp7lc74bcci8u.png",
+        "receipts/mxp7lsl488urq7.png"
       ]
     }
   ],
@@ -863,5 +864,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-15T21:23:56.724Z"
+  "updatedAt": "2026-12-15T21:24:17.762Z"
 }
