@@ -778,7 +778,10 @@
       "amountUsd": 60,
       "amountVes": 0,
       "receiptPath": "receipts/mxks0evahjludi.png",
-      "createdAt": "2026-12-12T18:56:42.448Z"
+      "createdAt": "2026-12-12T18:56:42.448Z",
+      "moreReceipts": [
+        "receipts/mxp7lc74bcci8u.png"
+      ]
     }
   ],
   "incomes": [
@@ -860,5 +863,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-12T18:56:42.478Z"
+  "updatedAt": "2026-12-15T21:23:56.724Z"
 }
