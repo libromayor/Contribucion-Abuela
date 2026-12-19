@@ -854,6 +854,15 @@
         "receipts/mxp7lc74bcci8u.png",
         "receipts/mxp7lsl488urq7.png"
       ]
+    },
+    {
+      "id": "emxungwzw0ap5",
+      "date": "2026-12-19",
+      "description": "Consulta médica",
+      "amountUsd": 0,
+      "amountVes": 50000,
+      "receiptPath": "receipts/mxungvoqcdxo67.jpeg",
+      "createdAt": "2026-12-19T16:47:12.909Z"
     }
   ],
   "incomes": [
@@ -935,5 +944,5 @@
       "createdAt": "2026-11-07T17:28:23.252Z"
     }
   ],
-  "updatedAt": "2026-12-16T03:40:53.467Z"
+  "updatedAt": "2026-12-19T16:47:12.925Z"
 }
